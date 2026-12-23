@@ -1,98 +1,65 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<title>Burkan Trading Bot PRO</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BURKAN TRADING BOT PRO</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#172438;--line:#26364d;--text:#eef4ff;--muted:#9aabc2;--cyan:#54d6df;--green:#32c48d;--red:#f47782;--gold:#f3c76a}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1220,#101b2c);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-.wrap{max-width:760px;margin:auto;padding:18px 14px 36px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px}.brand{font-weight:850;font-size:21px;letter-spacing:.3px}.brand span{color:var(--cyan)}.sub{font-size:12px;color:var(--muted);margin-top:4px}.pill{border:1px solid #765e2e;background:#382d18;color:#ffdc91;padding:7px 10px;border-radius:20px;font-size:11px;white-space:nowrap}
-.card{background:rgba(18,29,46,.96);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 12px 30px rgba(0,0,0,.18)}h2{font-size:16px;margin:0 0 14px}label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}select,input,button{font:inherit}select,input[type=file]{width:100%;background:#0d1726;color:var(--text);border:1px solid #31435c;border-radius:11px;padding:12px;min-height:46px}select:focus,input:focus{outline:2px solid #54d6df66;border-color:var(--cyan)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{min-width:0}.full{grid-column:1/-1}.timer{display:flex;align-items:center;justify-content:space-between;background:#0d1726;border:1px solid #31435c;border-radius:11px;padding:12px}.timer strong{color:var(--cyan);font-size:20px}.btn{width:100%;border:0;border-radius:12px;background:linear-gradient(90deg,#087f91,#16a6a0);color:#001d25;font-weight:800;padding:14px;margin-top:12px;min-height:48px}.btn:disabled{opacity:.45}.muted{color:var(--muted)}.notice{border:1px solid #66532d;background:#2c2518;color:#f6dfa9;border-radius:13px;padding:12px;font-size:12px;line-height:1.75}.signal{padding:18px;border-radius:14px;background:#0d1726;border:1px solid var(--line);text-align:center}.signal .big{font-size:26px;font-weight:850;margin:4px 0}.signal .small{font-size:12px;color:var(--muted);line-height:1.7}.status{display:inline-block;border-radius:30px;padding:5px 10px;font-size:11px;background:#26344a;color:#c1d1e8}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.metric{background:#0d1726;border:1px solid var(--line);padding:11px;border-radius:12px}.metric b{display:block;font-size:18px;margin-top:4px}.metric span{font-size:11px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.indicators{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.indicator{padding:10px;background:#0d1726;border:1px solid var(--line);border-radius:10px;font-size:12px}.indicator b{display:block;margin-top:5px}.history{font-size:12px;color:var(--muted);line-height:1.7;max-height:180px;overflow:auto}.history div{padding:8px 0;border-bottom:1px solid #26364d}.help{font-size:12px;line-height:1.8;color:var(--muted)}.filehint{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.65}footer{text-align:center;color:#73859d;font-size:11px;padding:12px}
-@media(min-width:600px){.metrics{grid-template-columns:repeat(4,1fr)}.indicators{grid-template-columns:repeat(4,1fr)}}
-</style>
-</head>
-<body>
-<main class="wrap">
-  <header class="top">
-    <div><div class="brand">BURKAN <span>TRADING BOT PRO</span></div><div class="sub">مساعد تحليل فني — نسخة أولية</div></div>
-    <div class="pill">إشارات فقط · لا تنفيذ تلقائي</div>
-  </header>
-
-  <section class="card">
-    <h2>إعدادات التحليل</h2>
-    <div class="grid">
-      <div class="field"><label for="market">نوع السوق</label><select id="market"><option value="REAL">REAL</option><option value="OTC">OTC</option></select></div>
-      <div class="field"><label for="pair">زوج العملة</label><select id="pair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>EUR/JPY</option><option>GBP/JPY</option><option>AUD/USD</option><option>USD/CHF</option><option>USD/CAD</option><option>NZD/USD</option><option>EUR/GBP</option></select></div>
-      <div class="field"><label>مدة الصفقة المطلوبة</label><div class="timer"><span>مدة الإشارة</span><strong>60 ثانية</strong></div></div>
-      <div class="field"><label>مؤشرات التحليل</label><div class="timer"><span>RSI · MACD · EMA · BB</span><span class="status">مفعّلة</span></div></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>بيانات السوق</h2>
-    <div class="notice">لا يوجد اتصال مباشر ببيانات Pocket Option في هذه النسخة. لإجراء تحليل، حمّل ملف CSV لشموع السوق من مصدر بيانات مسموح وموثوق. لا ترفع بيانات الدخول أو كلمة السر أو أي معلومات حساب.</div>
-    <div style="margin-top:14px"><label for="csv">استيراد شموع CSV</label><input id="csv" type="file" accept=".csv,text/csv"></div>
-    <div class="filehint">الأعمدة المطلوبة: timestamp, open, high, low, close (ويمكن إضافة volume). يجب أن يحتوي الملف على 35 شمعة على الأقل. كل سطر يمثل شمعة واحدة.</div>
-    <button class="btn" id="analyze" disabled>حلّل البيانات المستوردة</button>
-    <div class="filehint" id="fileStatus">لم يتم تحميل بيانات بعد.</div>
-  </section>
-
-  <section class="card">
-    <div class="row"><h2>نتيجة التحليل</h2><span class="status" id="resultStatus">لا توجد بيانات</span></div>
-    <div class="signal">
-      <div class="small">الإشارة</div><div class="big" id="signal">لا توجد إشارة</div>
-      <div class="small" id="signalNote">استورد بيانات شموع أولاً. لن نخمن اتجاه السوق.</div>
-    </div>
-    <div class="metrics">
-      <div class="metric"><span>قوة توافق المؤشرات</span><b id="strength">—</b></div>
-      <div class="metric"><span>RSI (14)</span><b id="rsi">—</b></div>
-      <div class="metric"><span>EMA 9 / 21</span><b id="ema">—</b></div>
-      <div class="metric"><span>MACD</span><b id="macd">—</b></div>
-    </div>
-    <h2 style="margin-top:16px">تفاصيل المؤشرات</h2>
-    <div class="indicators">
-      <div class="indicator">RSI 14<b id="rsiState">بانتظار البيانات</b></div>
-      <div class="indicator">MACD<b id="macdState">بانتظار البيانات</b></div>
-      <div class="indicator">EMA 9 / 21<b id="emaState">بانتظار البيانات</b></div>
-      <div class="indicator">Bollinger 20<b id="bbState">بانتظار البيانات</b></div>
-    </div>
-  </section>
-
-  <section class="card"><h2>سجل التحليلات</h2><div class="history" id="history">لا توجد تحليلات بعد.</div></section>
-  <section class="card"><h2>تنبيه مهم</h2><p class="help">هذه الأداة تحسب مؤشرات فنية من ملف الأسعار الذي تستورده أنت فقط. قوة التوافق ليست احتمال ربح ولا ضماناً للنجاح. النتائج قد تكون متأخرة أو غير ممثلة لسعر Pocket Option، خصوصاً في أسواق OTC. لا تستخدمها لاتخاذ قرار مالي دون التحقق المستقل، واختبرها على بيانات تجريبية أولاً.</p></section>
-  <footer>BURKAN TRADING BOT PRO · نسخة محلية تجريبية</footer>
-</main>
-<script>
-(()=>{
- const $=id=>document.getElementById(id); let candles=[]; let history=[];
- const num=v=>{const n=Number(String(v??'').trim());return Number.isFinite(n)?n:NaN};
- function parseCSV(text){
-  const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/); if(lines.length<36)throw Error('الملف خاصو يحتوي على عنوان و35 شمعة على الأقل.');
-  const split=line=>line.includes(';')?line.split(';'):line.split(',');
-  const headers=split(lines[0]).map(x=>x.trim().toLowerCase().replace(/^"|"$/g,''));
-  const find=names=>headers.findIndex(h=>names.includes(h));
-  let ix={time:find(['timestamp','time','date','datetime']),open:find(['open','o']),high:find(['high','h']),low:find(['low','l']),close:find(['close','c','closing price'])};
-  if(ix.close<0)throw Error('لم أجد عمود close. استعمل أسماء الأعمدة: timestamp, open, high, low, close.');
-  const rows=[];
-  for(let i=1;i<lines.length;i++){let p=split(lines[i]).map(x=>x.trim().replace(/^"|"$/g,''));let c=num(p[ix.close]);let o=ix.open>=0?num(p[ix.open]):c;let h=ix.high>=0?num(p[ix.high]):Math.max(o,c);let l=ix.low>=0?num(p[ix.low]):Math.min(o,c);if([o,h,l,c].every(Number.isFinite)&&c>0)rows.push({time:ix.time>=0?p[ix.time]:String(i),open:o,high:h,low:l,close:c});}
-  if(rows.length<35)throw Error('عدد الشموع الصالحة أقل من 35. تأكد من الأعمدة والأرقام.');return rows;
- }
- function ema(values,period){let k=2/(period+1),out=[];let e=values[0];out.push(e);for(let i=1;i<values.length;i++){e=values[i]*k+e*(1-k);out.push(e);}return out;}
- function rsi(values,period=14){let gains=0,losses=0;for(let i=values.length-period;i<values.length;i++){let d=values[i]-values[i-1];if(d>0)gains+=d;else losses-=d;}let ag=gains/period,al=losses/period;if(al===0)return 100;return 100-100/(1+ag/al);}
- function analyze(rows){let c=rows.map(x=>x.close),e9=ema(c,9),e21=ema(c,21),e12=ema(c,12),e26=ema(c,26),m=e12.map((v,i)=>v-e26[i]),sig=ema(m,9),hist=m.map((v,i)=>v-sig[i]);let rv=rsi(c);let last=c.length-1,window=c.slice(-20),mean=window.reduce((a,b)=>a+b,0)/20,sd=Math.sqrt(window.reduce((a,b)=>a+(b-mean)**2,0)/20),upper=mean+2*sd,lower=mean-2*sd;let score=0,notes=[];
-  if(rv<30){score++;notes.push('RSI منخفض');}else if(rv>70){score--;notes.push('RSI مرتفع');}
-  if(e9[last]>e21[last]){score++;notes.push('EMA صاعد');}else if(e9[last]<e21[last]){score--;notes.push('EMA هابط');}
-  if(m[last]>sig[last]&&hist[last]>hist[last-1]){score++;notes.push('MACD إيجابي');}else if(m[last]<sig[last]&&hist[last]<hist[last-1]){score--;notes.push('MACD سلبي');}
-  if(c[last]<lower){score++;notes.push('السعر تحت نطاق Bollinger');}else if(c[last]>upper){score--;notes.push('السعر فوق نطاق Bollinger');}
-  let direction=score>=2?'CALL':score<=-2?'PUT':'WAIT';let strength=Math.round(Math.abs(score)/4*100);
-  return {direction,strength,rv,e9:e9[last],e21:e21[last],macd:m[last],sig:sig[last],upper,lower,price:c[last],notes};
- }
- function fmt(v){return Number(v).toFixed(5)}
- $('csv').addEventListener('change',e=>{let f=e.target.files?.[0];if(!f)return;$('fileStatus').textContent='جارٍ قراءة الملف…';let r=new FileReader();r.onload=()=>{try{candles=parseCSV(String(r.result));$('fileStatus').textContent=`تم تحميل ${candles.length} شمعة من ${f.name}.`; $('analyze').disabled=false;$('resultStatus').textContent='البيانات جاهزة';}catch(err){candles=[];$('analyze').disabled=true;$('fileStatus').textContent=err.message;}};r.onerror=()=>{$('fileStatus').textContent='تعذرت قراءة الملف.'};r.readAsText(f);});
- $('analyze').addEventListener('click',()=>{try{let x=analyze(candles);let label=x.direction==='CALL'?'CALL — صعود محتمل':x.direction==='PUT'?'PUT — هبوط محتمل':'WAIT — لا توجد أفضلية واضحة';$('signal').textContent=label;$('signal').style.color=x.direction==='CALL'?'var(--green)':x.direction==='PUT'?'var(--red)':'var(--gold)';$('signalNote').textContent=`${$('pair').value} · ${$('market').value} · الإطار الزمني يعتمد على مصدر الملف وليس اتصالاً مباشراً.`;$('strength').textContent=x.strength+'% توافق';$('rsi').textContent=x.rv.toFixed(1);$('ema').textContent=fmt(x.e9)+' / '+fmt(x.e21);$('macd').textContent=fmt(x.macd);$('rsiState').textContent=x.rv<30?'منخفض':x.rv>70?'مرتفع':'متوسط';$('macdState').textContent=x.macd>x.sig?'فوق خط الإشارة':'تحت خط الإشارة';$('emaState').textContent=x.e9>x.e21?'اتجاه صاعد':'اتجاه هابط';$('bbState').textContent=x.price>x.upper?'فوق النطاق':x.price<x.lower?'تحت النطاق':'داخل النطاق';$('resultStatus').textContent='تحليل من CSV';let t=new Date().toLocaleString();history.unshift(`<div><b>${t}</b> — ${$('pair').value} / ${$('market').value}: ${label} · توافق ${x.strength}%</div>`);$('history').innerHTML=history.slice(0,20).join('');}catch(err){$('signal').textContent='تعذر التحليل';$('signalNote').textContent=err.message;}});
-})();
-</script>
-</body>
-</html>
+:root{--g:#22e58a;--r:#ff5d5d;--l:#173a29;--t:#e8fff2;--m:#8fb3a0}
+*{box-sizing:border-box}body{margin:0;background:#000;color:var(--t);font:15px/1.5 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:12px}h1{direction:ltr;text-align:center;color:var(--g);font-size:clamp(20px,6vw,34px);margin:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 130px;min-width:0;max-width:100%}.row input[type=number]{width:70px}
+input,select,button{background:#06120c;color:var(--t);border:1px solid var(--l);border-radius:8px;padding:11px;font:inherit}
+button{background:var(--g);color:#000;font-weight:700}
+section{border-top:1px solid var(--l);padding:10px 0}canvas{width:100%;display:block;direction:ltr}
+#sig{font-size:44px;font-weight:900;text-align:center}small,.m{color:var(--m)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:6px;border-bottom:1px solid var(--l);text-align:center}
+</style></head><body><main>
+<h1>BURKAN TRADING BOT PRO</h1>
+<p class="m">إشارات تعليمية غير مضمونة. الخيارات الثنائية عالية المخاطر وقد تخسر كل مالك. لا ينفّذ الموقع أي صفقة حقيقية.</p>
+<div class="row"><input id="key" type="password" placeholder="مفتاح Twelve Data API" autocomplete="off"><select id="pair"><option>EUR/USD<option>GBP/USD<option>USD/JPY</select>
+<select id="every"><option value="60">تحديث كل دقيقة</option><option value="15">تحديث كل 15 ثانية</option></select><button id="go">ابدأ التحليل</button></div>
+<p id="status" role="status">أدخل المفتاح ثم اضغط ابدأ.</p>
+<section><div id="sig">—</div><div id="info" class="m" style="text-align:center"></div></section>
+<section><div>السعر: <b id="price" dir="ltr">—</b></div><canvas id="c1" height="260"></canvas><small>أخضر: EMA20، أبيض: EMA50، رمادي: Bollinger</small><canvas id="c2" height="90"></canvas><small>RSI</small><canvas id="c3" height="90"></canvas><small>MACD وخط الإشارة</small><div id="vals" dir="ltr"></div></section>
+<section><div class="row"><label><input type="checkbox" id="demo" checked> وضع DEMO</label><label>المبلغ <input id="stake" type="number" value="10" min="1" size="5"></label><label>العائد % <input id="pay" type="number" value="92" min="1" max="100" size="4"></label></div>
+<p id="stats"></p><div class="scroll"><table><thead><tr><th>الوقت<th>الزوج<th>الإشارة<th>الدخول<th>الإغلاق<th>النتيجة</tr></thead><tbody id="log"></tbody></table></div><button id="reset">مسح السجل</button></section>
+<p class="m">المصدر: <a style="color:var(--g)" href="https://twelvedata.com">Twelve Data</a> (شموع دقيقة، توقيت UTC). قد تختلف أسعاره عن Pocket Option، ولا تنطبق الإشارات على أزواج OTC.</p>
+</main><script>
+/*CORE*/
+function ema(a,n){const k=2/(n+1),o=Array(a.length).fill(null);let s=a.findIndex(v=>v!=null);if(s<0||a.length-s<n)return o;let e=0;for(let i=s;i<s+n;i++)e+=a[i]/n;o[s+n-1]=e;for(let i=s+n;i<a.length;i++)o[i]=e=a[i]*k+e*(1-k);return o}
+function rsi(a,n=14){const o=Array(a.length).fill(null);let g=0,l=0;for(let i=1;i<a.length;i++){const d=a[i]-a[i-1],u=Math.max(d,0),w=Math.max(-d,0);if(i<=n){g+=u/n;l+=w/n}else{g=(g*(n-1)+u)/n;l=(l*(n-1)+w)/n}if(i>=n)o[i]=g+l?100*g/(g+l):50}return o}
+function calc(c){const x=c.map(v=>v.c),e20=ema(x,20),e50=ema(x,50),f=ema(x,12),s=ema(x,26),mac=x.map((_,i)=>s[i]==null?null:f[i]-s[i]),sg=ema(mac,9),up=[],lo=[];
+x.forEach((_,i)=>{if(i<19){up[i]=lo[i]=null;return}const w=x.slice(i-19,i+1),m=w.reduce((p,q)=>p+q)/20,d=Math.sqrt(w.reduce((p,q)=>p+(q-m)**2,0)/20);up[i]=m+2*d;lo[i]=m-2*d});
+return{x,e20,e50,r:rsi(x),mac,sg,up,lo}}
+function signal(k,i){if(k.e50[i]==null||k.sg[i]==null)return{dir:'WAIT',n:0};const p=k.x[i],mid=(k.up[i]+k.lo[i])/2;
+const v=[Math.sign(k.e20[i]-k.e50[i]),Math.sign(k.mac[i]-k.sg[i]),k.r[i]>50&&k.r[i]<70?1:k.r[i]<50&&k.r[i]>30?-1:0,p>mid&&p<k.up[i]?1:p<mid&&p>k.lo[i]?-1:0];
+const up=v.filter(q=>q>0).length,dn=v.filter(q=>q<0).length;return up>=3&&!dn?{dir:'CALL',n:up}:dn>=3&&!up?{dir:'PUT',n:dn}:{dir:'WAIT',n:Math.max(up,dn)}}
+function outcome(dir,o,c){return o===c?'تعادل':(c>o)===(dir==='CALL')?'ربح':'خسارة'}
+function backtest(c,k,dir){let w=0,n=0;for(let i=60;i<c.length-1;i++){const q=c[i+1];if(signal(k,i).dir!==dir||q.t-c[i].t!==60000)continue;const r=outcome(dir,q.o,q.c);if(r!=='تعادل'){n++;if(r==='ربح')w++}}return{w,n}}
+/*END*/
+const $=id=>document.getElementById(id);let timer,run=0,log=[];
+try{log=JSON.parse(localStorage.burkanLog||'[]');$('key').value=localStorage.burkanKey||''}catch(e){}
+const save=()=>{try{localStorage.burkanLog=JSON.stringify(log.slice(-300))}catch(e){}};
+function draw(id,series,colors){const cv=$(id),W=cv.clientWidth,H=+cv.dataset.h||(cv.dataset.h=cv.height),d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';const g=cv.getContext('2d');g.scale(d,d);
+const all=series.flat().filter(v=>v!=null),a=Math.min(...all),b=Math.max(...all),Y=v=>H-8-(v-a)/(b-a||1)*(H-16);
+series.forEach((s,j)=>{g.strokeStyle=colors[j];g.beginPath();s.forEach((v,i)=>{if(v!=null)g.lineTo(i*W/(s.length-1),Y(v))});g.stroke()});g.fillStyle='#8fb3a0';g.fillText(b.toFixed(b>10?3:5),4,10);g.fillText(a.toFixed(b>10?3:5),4,H-2)}
+function renderLog(){const tb=$('log');tb.textContent='';[...log].reverse().slice(0,50).forEach(s=>{const tr=tb.insertRow();[new Date(s.t).toLocaleTimeString('en-GB'),s.pair,s.dir,s.o??'—',s.c??'—',s.res||'قيد الانتظار'].forEach(v=>tr.insertCell().textContent=v)});
+const done=log.filter(s=>s.res==='ربح'||s.res==='خسارة'),w=done.filter(s=>s.res==='ربح').length,pl=log.reduce((p,s)=>p+(s.stake?s.res==='ربح'?s.stake*s.pay/100:s.res==='خسارة'?-s.stake:0:0),0);
+$('stats').textContent=`النتائج: ${done.length}، الرابحة: ${w}${done.length?` (${(100*w/done.length).toFixed(1)}%)`:''}. رصيد DEMO: ${(1000+pl).toFixed(2)}$`}
+async function tick(id,pair,key){try{
+const r=await fetch(`https://api.twelvedata.com/time_series?symbol=${pair}&interval=1min&outputsize=1000&timezone=UTC&order=ASC&apikey=${encodeURIComponent(key)}`),j=await r.json();
+if(id!==run)return;if(!j.values)throw Error(j.message||'لا توجد بيانات');
+const all=j.values.map(v=>({t:Date.parse(v.datetime.replace(' ','T')+'Z'),o:+v.open,c:+v.close})),now=Date.now(),c=all.filter(v=>v.t+60000<=now),k=calc(c),i=c.length-1,last=c[i],age=(now-last.t-60000)/1000;
+log.forEach(s=>{if(s.res||s.pair!==pair)return;const q=c.find(v=>v.t===s.t);if(q){s.o=q.o;s.c=q.c;s.res=outcome(s.dir,q.o,q.c)}else if(now-s.t>36e5)s.res='بلا بيانات'});
+const stale=age>150,s=stale?{dir:'WAIT',n:0}:signal(k,i),late=age>20;
+$('sig').textContent=s.dir;$('sig').style.color=s.dir==='CALL'?'var(--g)':s.dir==='PUT'?'var(--r)':'var(--m)';
+let t=stale?'البيانات قديمة أو السوق مغلق. لا إشارة.':`قوة الإشارة (توافق المؤشرات): ${s.n}/4. `;
+if(!stale&&s.dir!=='WAIT'){const b=backtest(c,k,s.dir);t+=b.n<30?`العينة غير كافية لحساب الثقة (${b.n}).`:`نسبة النجاح التاريخية لـ ${s.dir}: ${(100*b.w/b.n).toFixed(1)}% من ${b.n} حالة (ليست احتمالاً مضموناً). نقطة التعادل: ${(10000/(100+ +$('pay').value)).toFixed(1)}%.`;
+const target=last.t+60000;if(late)t+=' فات وقت الدخول، انتظر الإشارة التالية.';else{t+=' مدة 60 ثانية.';if(!log.some(q=>q.t===target&&q.pair===pair)){log.push({t:target,pair,dir:s.dir,stake:$('demo').checked?Math.max(0,+$('stake').value):0,pay:+$('pay').value});navigator.vibrate?.(200)}}}
+$('info').textContent=t;$('price').textContent=all.at(-1).c;
+const cut=a=>a.slice(-90);draw('c1',[k.x,k.up,k.lo,k.e20,k.e50].map(cut),['#22e58a55','#667','#667','#22e58a','#fff']);draw('c2',[cut(k.r)],['#22e58a']);draw('c3',[cut(k.mac),cut(k.sg)],['#22e58a','#ff5d5d']);
+const f=a=>a[i]?.toFixed(5);$('vals').textContent=`RSI ${k.r[i]?.toFixed(1)} | MACD ${f(k.mac)} / ${f(k.sg)} | EMA20 ${f(k.e20)} | EMA50 ${f(k.e50)} | BB ${f(k.lo)} - ${f(k.up)}`;
+$('status').textContent=`متصل بـ Twelve Data، آخر تحديث ${new Date().toLocaleTimeString('en-GB')}`;save();renderLog()
+}catch(e){if(id!==run)return;$('status').textContent='خطأ: '+e.message;$('sig').textContent='—';$('info').textContent=''}}
+function loop(id,pair,key){const step=+$('every').value*1000,wait=step-(Date.now()%step)+3000;timer=setTimeout(async()=>{await tick(id,pair,key);if(id===run)loop(id,pair,key)},wait)}
+function start(){const key=$('key').value.trim();if(!key)return $('status').textContent='أدخل مفتاح API أولاً.';clearTimeout(timer);const id=++run,pair=$('pair').value;try{localStorage.burkanKey=key}catch(e){}$('sig').textContent='…';$('info').textContent='';tick(id,pair,key);loop(id,pair,key)}
+$('go').onclick=start;$('pair').onchange=$('every').onchange=()=>{if(run)start()};
+$('reset').onclick=e=>{const b=e.target;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='اضغط مرة أخرى للتأكيد';return}log=[];save();renderLog();delete b.dataset.ok;b.textContent='مسح السجل'};
+renderLog();
+</script></body></html>
